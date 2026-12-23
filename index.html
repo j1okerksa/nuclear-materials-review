@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة مواد المفاعلات النووية | Nuclear Materials Review</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2330; --muted:#5d6676; --line:#e3e6ec;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --ok:#1d7a46; --ok-soft:#e5f5ec;
+  --bad:#b3261e; --bad-soft:#fbeaea; --key:#fff8e6; --key-line:#f0d48a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12151b; --panel:#1b2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2c3340;
+    --accent:#7fb0ff; --accent-soft:#1e2a3f; --ok:#5fd394; --ok-soft:#173025;
+    --bad:#ff8a80; --bad-soft:#3a1d1d; --key:#2a2617; --key-line:#5c4d1f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header.top h1{font-size:18px;margin:0 0 0 auto}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.small{padding:3px 10px;font-size:13px}
+input.search{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;min-width:180px}
+.layout{display:flex;max-width:1250px;margin:0 auto}
+nav.side{width:290px;flex-shrink:0;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;padding:14px;border-left:1px solid var(--line)}
+nav.side .lec{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:4px;cursor:pointer}
+nav.side .lec:hover{background:var(--accent-soft)}
+nav.side .lec.active{background:var(--accent-soft);outline:1px solid var(--accent)}
+nav.side .lec .en{display:block;direction:ltr;text-align:left;font-size:13.5px;font-weight:600}
+nav.side .lec .ar{display:block;font-size:12.5px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.stat{font-size:11.5px;color:var(--muted)}
+main{flex:1;min-width:0;padding:18px 22px 80px}
+.intro{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.intro p{margin:4px 0}
+.lec-title{direction:ltr;text-align:left;margin:4px 0 2px;font-size:24px}
+.lec-sub{color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
+.slide{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.slide>h3{margin:0;padding:12px 16px;background:var(--accent-soft);direction:ltr;text-align:left;font-size:17px}
+.slide>h3 .num{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:13px}
+.part{padding:14px 16px;border-top:1px solid var(--line);direction:ltr;text-align:left}
+.part:first-of-type{border-top:0}
+.part h4{margin:0 0 8px;font-size:15.5px;color:var(--accent)}
+.part h4 .pn{color:var(--muted);font-weight:500;margin-right:6px}
+.keys{background:var(--key);border:1px solid var(--key-line);border-radius:8px;padding:8px 12px 8px 28px;margin:0 0 12px}
+.keys li{margin:2px 0}
+body.quizmode .keys{display:none}
+.qs{display:flex;flex-direction:column;gap:9px}
+.q{border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.q.known{border-color:var(--ok);background:var(--ok-soft)}
+.q.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q .qt{font-weight:600}
+.q .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px;font-weight:500;vertical-align:1px}
+.q .ans{display:none;margin-top:7px;padding:7px 10px;border-left:3px solid var(--ok);background:var(--bg);border-radius:4px}
+.q.show .ans{display:block}
+.q .ctrl{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.opts{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:5px 10px;font:inherit;font-size:14.5px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0}
+table.t td,table.t th{border:1px solid var(--line);padding:3px 7px}
+.hidden{display:none!important}
+.menu-btn{display:none}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.formula{font-family:Consolas,"Courier New",monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+html,body{overflow-x:hidden}
+@media (max-width:860px){
+  header.top{position:static;gap:6px;padding:8px 10px}
+  header.top h1{font-size:15px;width:100%;margin:0}
+  input.search{width:100%;min-width:0;order:9}
+  .btn{padding:5px 9px;font-size:13px}
+  nav.side{position:fixed;right:0;top:0;height:100vh;width:85vw;max-width:320px;background:var(--panel);z-index:30;visibility:hidden;transform:translateX(100%);transition:.2s;box-shadow:0 0 20px rgba(0,0,0,.25)}
+  nav.side.open{transform:none;visibility:visible}
+  .menu-btn{display:inline-block;position:fixed;bottom:16px;left:16px;z-index:40;background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  main{padding:12px 8px 80px}
+  .part{padding:12px 10px}
+  .keys{padding-left:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn menu-btn" id="menuBtn">☰ المحاضرات</button>
+  <h1>⚛️ مراجعة: Nuclear Reactor Materials</h1>
+  <input class="search" id="search" placeholder="ابحث في الأسئلة… (English)">
+  <button class="btn" id="quizBtn" title="يخفي الملخصات ويخليك تجاوب من راسك">🙈 وضع الاختبار</button>
+  <button class="btn" id="wrongBtn" title="يعرض فقط الأسئلة اللي غلطت فيها">❌ أخطائي فقط</button>
+  <button class="btn" id="revealBtn">👁️ إظهار كل الإجابات</button>
+  <button class="btn" id="randomBtn">🎲 اختبار عشوائي</button>
+  <button class="btn" id="resetBtn">↺ تصفير</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+</div>
+
+<script>window.LECTURES=[];</script>
+<script src="lectures/01-intro-A.js"></script>
+<script src="lectures/02-intro-B.js"></script>
+<script src="lectures/03-materials-A.js"></script>
+<script src="lectures/04-materials-B.js"></script>
+<script src="lectures/05-fuels.js"></script>
+<script src="lectures/06-manufacturing.js"></script>
+<script src="lectures/07-fp-A.js"></script>
+<script src="lectures/08-fp-B.js"></script>
+<script src="lectures/09-fp-C.js"></script>
+<script src="lectures/10-fp-D.js"></script>
+<script src="lectures/11-rad-A.js"></script>
+<script src="lectures/12-rad-B.js"></script>
+<script src="lectures/13-rad-C.js"></script>
+<script>
+(function(){
+const L = window.LECTURES;
+const KEY='nucrev-v1';
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} };
+let current = location.hash ? location.hash.slice(1) : (L[0]&&L[0].id);
+let wrongOnly=false, allShown=false, quiz=null;
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// allow a tiny markup: **bold**, `formula`, and raw <sub>/<sup>/<br>/<table> kept as-is when string starts with "html:"
+const fmt=s=>{
+  if(typeof s!=='string') return '';
+  if(s.startsWith('html:')) return s.slice(5);
+  return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<span class="formula">$1</span>')
+    .replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+};
+
+function allQs(lec){
+  const out=[];
+  lec.slides.forEach((s,si)=>s.parts.forEach((p,pi)=>p.qs.forEach((q,qi)=>out.push({id:`${lec.id}-${si}-${pi}-${qi}`,q,lec,s,p}))));
+  return out;
+}
+function lecStats(lec){
+  const qs=allQs(lec); let k=0,w=0;
+  qs.forEach(x=>{ if(state[x.id]==='k')k++; else if(state[x.id]==='w')w++; });
+  return {n:qs.length,k,w};
+}
+
+function renderSide(){
+  const side=document.getElementById('side');
+  let tot=0,tk=0;
+  side.innerHTML = L.map(lec=>{
+    const st=lecStats(lec); tot+=st.n; tk+=st.k;
+    return `<a class="lec ${lec.id===current?'active':''}" data-id="${lec.id}">
+      <span class="en">${esc(lec.title)}</span><span class="ar">${esc(lec.ar)}</span>
+      <div class="bar"><i style="width:${st.n?100*st.k/st.n:0}%"></i></div>
+      <span class="stat">✓ ${st.k} / ${st.n} ${st.w?` · ✗ ${st.w}`:''}</span></a>`;
+  }).join('') + `<p class="stat" style="margin-top:12px">الإجمالي: ${tk} من ${tot} سؤال عرفتها</p>`;
+  side.querySelectorAll('.lec').forEach(a=>a.onclick=()=>{ quiz=null; current=a.dataset.id; location.hash=current; side.classList.remove('open'); render(); window.scrollTo(0,0); });
+}
+
+function qHTML(x, label){
+  const q=x.q, id=x.id, st=state[id];
+  const cls = st==='k'?'known':st==='w'?'wrong':'';
+  const show = allShown ? ' show':'';
+  const src = label ? `<div class="stat">${esc(label)}</div>` : '';
+  if(q.m){ // MCQ
+    return `<div class="q ${cls}${show}" data-id="${id}" data-type="m" data-c="${q.c}">${src}
+      <div class="qt"><span class="tag">MCQ</span>${fmt(q.m)}</div>
+      <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${fmt(o)}</button>`).join('')}</div>
+      <div class="ans"><b>✔ ${String.fromCharCode(65+q.c)}) ${fmt(q.o[q.c])}</b>${q.a?'<br>'+fmt(q.a):''}</div></div>`;
+  }
+  if(q.t!==undefined){ // True/False
+    return `<div class="q ${cls}${show}" data-id="${id}" data-type="t" data-v="${q.v}">${src}
+      <div class="qt"><span class="tag">True / False</span>${fmt(q.t)}</div>
+      <div class="opts" style="flex-direction:row"><button class="opt" data-i="true">True</button><button class="opt" data-i="false">False</button></div>
+      <div class="ans"><b>${q.v?'✔ True':'✘ False'}</b>${q.a?' — '+fmt(q.a):''}</div></div>`;
+  }
+  // short answer: [question, answer]
+  return `<div class="q ${cls}${show}" data-id="${id}" data-type="s">${src}
+    <div class="qt"><span class="tag">Q</span>${fmt(q[0])}</div>
+    <div class="ans">${fmt(q[1])}</div>
+    <div class="ctrl"><button class="btn small rv">👁️ الإجابة</button>
+    <button class="btn small mk" data-v="k">✓ عرفتها</button><button class="btn small mk" data-v="w">✗ ما عرفتها</button></div></div>`;
+}
+
+function render(){
+  renderSide();
+  const main=document.getElementById('main');
+  const term=document.getElementById('search').value.trim().toLowerCase();
+  if(quiz){ return renderQuiz(main); }
+  const lec=L.find(l=>l.id===current)||L[0]; current=lec.id;
+  let html=`<div class="intro">
+    <p>📘 كل محاضرة مقسومة لسلايدات، وكل سلايد مقسوم لأجزاء. تحت كل جزء: <b>ملخص النقاط المهمة</b> ثم <b>أسئلة</b> عليه.</p>
+    <p>• أسئلة الاختيار و صح/خطأ: اضغط على إجابتك وتتصحح لك فوراً. • الأسئلة المقالية: فكّر بالإجابة، اضغط «الإجابة»، ثم قيّم نفسك ✓ أو ✗.</p>
+    <p>• «وضع الاختبار» يخفي الملخصات. «أخطائي فقط» يعرض الأسئلة اللي غلطت فيها عشان تعيدها. تقدّمك ينحفظ في المتصفح.</p></div>
+    <h2 class="lec-title">${esc(lec.title)}</h2><p class="lec-sub">${esc(lec.ar)} — <span dir="ltr">${esc(lec.file)}</span></p>`;
+  let shownAny=false;
+  lec.slides.forEach((s,si)=>{
+    let partsHtml='';
+    s.parts.forEach((p,pi)=>{
+      let qsHtml='';
+      p.qs.forEach((q,qi)=>{
+        const id=`${lec.id}-${si}-${pi}-${qi}`;
+        if(wrongOnly && state[id]!=='w') return;
+        if(term && !JSON.stringify(q).toLowerCase().includes(term) && !(p.h+' '+(p.k||[]).join(' ')).toLowerCase().includes(term)) return;
+        qsHtml+=qHTML({id,q});
+      });
+      if(!qsHtml) return;
+      partsHtml+=`<div class="part"><h4><span class="pn">Part ${pi+1}</span>${fmt(p.h)}</h4>
+        ${p.k&&p.k.length?`<ul class="keys">${p.k.map(k=>`<li>${fmt(k)}</li>`).join('')}</ul>`:''}
+        <div class="qs">${qsHtml}</div></div>`;
+    });
+    if(!partsHtml) return;
+    shownAny=true;
+    html+=`<section class="slide"><h3><span class="num">Slide ${s.n||si+1}</span>${fmt(s.title)}</h3>${partsHtml}</section>`;
+  });
+  if(!shownAny) html+=`<div class="empty">${wrongOnly?'ما فيه أسئلة غلطت فيها في هذي المحاضرة 👏':'ما فيه نتائج'}</div>`;
+  main.innerHTML=html;
+  bind(main);
+}
+
+function renderQuiz(main){
+  const done=quiz.filter(x=>state[x.id]).length;
+  let html=`<div class="intro"><p>🎲 <b>اختبار عشوائي</b> — ${quiz.length} سؤال من ${quiz.scope}. جاوب ثم قيّم نفسك.</p>
+    <p><button class="btn small" id="newQuiz">سؤالات جديدة</button> <button class="btn small" id="exitQuiz">رجوع للمحاضرات</button></p></div><div class="qs">`;
+  quiz.forEach((x,i)=>{ html+=qHTML(x, `${i+1}. ${x.lec.title} › Slide ${x.s.n||''} › ${x.p.h.replace(/^html:/,'')}`); });
+  html+='</div>';
+  main.innerHTML=html; bind(main);
+  document.getElementById('newQuiz').onclick=()=>startQuiz(quiz.scopeId);
+  document.getElementById('exitQuiz').onclick=()=>{quiz=null;render();};
+}
+function startQuiz(scopeId){
+  const pool = scopeId==='all' ? L.flatMap(allQs) : allQs(L.find(l=>l.id===scopeId));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  quiz=pool.slice(0,20); quiz.scopeId=scopeId;
+  quiz.scope = scopeId==='all'?'كل المحاضرات':L.find(l=>l.id===scopeId).title;
+  render(); window.scrollTo(0,0);
+}
+
+function mark(id,v,el){
+  state[id]=v; save();
+  el.classList.remove('known','wrong'); el.classList.add(v==='k'?'known':'wrong');
+  renderSide();
+}
+function bind(root){
+  root.querySelectorAll('.q').forEach(el=>{
+    const id=el.dataset.id, type=el.dataset.type;
+    if(type==='s'){
+      el.querySelector('.rv').onclick=()=>el.classList.toggle('show');
+      el.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{el.classList.add('show');mark(id,b.dataset.v,el);});
+    }else{
+      const correct = type==='m' ? el.dataset.c : el.dataset.v;
+      el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const ok = b.dataset.i===correct;
+        el.querySelectorAll('.opt').forEach(o=>{ if(o.dataset.i===correct)o.classList.add('right'); });
+        if(!ok) b.classList.add('bad');
+        el.classList.add('show'); mark(id, ok?'k':'w', el);
+      });
+    }
+  });
+}
+
+document.getElementById('quizBtn').onclick=e=>{document.body.classList.toggle('quizmode');e.currentTarget.classList.toggle('on');};
+document.getElementById('wrongBtn').onclick=e=>{wrongOnly=!wrongOnly;e.currentTarget.classList.toggle('on',wrongOnly);quiz=null;render();};
+document.getElementById('revealBtn').onclick=e=>{allShown=!allShown;e.currentTarget.classList.toggle('on',allShown);render();};
+document.getElementById('randomBtn').onclick=()=>{
+  const ans=confirm('اختبار من المحاضرة الحالية فقط؟\n(موافق = المحاضرة الحالية، إلغاء = كل المحاضرات)');
+  startQuiz(ans?current:'all');
+};
+document.getElementById('resetBtn').onclick=()=>{ if(confirm('متأكد تبي تصفّر كل تقدمك؟')){state={};save();render();} };
+document.getElementById('menuBtn').onclick=()=>document.getElementById('side').classList.toggle('open');
+let t; document.getElementById('search').oninput=()=>{clearTimeout(t);t=setTimeout(()=>{quiz=null;render();},200);};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(h&&h!==current&&L.some(l=>l.id===h)){current=h;quiz=null;render();}});
+render();
+})();
+</script>
+</body>
+</html>
