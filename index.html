@@ -49,7 +49,12 @@ main{flex:1;min-width:0;padding:18px 22px 80px}
 .part h4 .pn{color:var(--muted);font-weight:500;margin-right:6px}
 .keys{background:var(--key);border:1px solid var(--key-line);border-radius:8px;padding:8px 12px 8px 28px;margin:0 0 12px}
 .keys li{margin:2px 0}
-body.quizmode .keys{display:none}
+body.quizmode .keys,body.quizmode .sfig{display:none}
+.sfig{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sfig a,.ans a{display:block;background:#fff;text-align:center;line-height:0}
+.sfig img,.ans img{max-width:100%;max-height:430px;width:auto;height:auto;cursor:zoom-in}
+.sfig figcaption{direction:rtl;text-align:right;padding:8px 12px;font-size:14.5px;border-top:1px solid var(--line)}
+.ans .orig{direction:rtl;text-align:right;font-size:13px;color:var(--muted);margin-top:8px}
 .qs{display:flex;flex-direction:column;gap:9px}
 .q{border:1px solid var(--line);border-radius:9px;padding:9px 12px}
 .q.known{border-color:var(--ok);background:var(--ok-soft)}
@@ -130,12 +135,18 @@ html,body{overflow-x:hidden}
 <script src="lectures/11-rad-A.js"></script>
 <script src="lectures/12-rad-B.js"></script>
 <script src="lectures/13-rad-C.js"></script>
+<script src="lectures/90-figs.js"></script>
 <script>
 (function(){
 const L = window.LECTURES;
 // Spread the correct MCQ answers evenly over A-D (fixed order, so it never changes between visits)
 L.forEach(l=>{ let n=l.id.length; l.slides.forEach(s=>s.parts.forEach(p=>p.qs.forEach(q=>{ if(!q.m) return;
   const t=[2,0,3,1,0,2,1,3][n++%8]%q.o.length; [q.o[q.c],q.o[t]]=[q.o[t],q.o[q.c]]; q.c=t; }))); });
+// Attach the slide figures to the part they explain
+const FIG={};
+(window.FIGS||[]).forEach(([lid,n,pi,im,w,h,ar])=>{ const l=L.find(x=>x.id===lid), s=l&&l.slides.find(x=>x.n===n), p=s&&s.parts[pi];
+  FIG[im]=[w,h]; if(p) (p.figs=p.figs||[]).push({im,ar}); else console.error('figure without a part',im); });
+const imgHTML=im=>FIG[im]?`<a href="img/${im}.webp" target="_blank" rel="noopener" title="اضغط للتكبير"><img src="img/${im}.webp" width="${FIG[im][0]}" height="${FIG[im][1]}" loading="lazy" alt=""></a>`:'';
 const KEY='nucrev-v1';
 let state = {};
 try{ state = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
@@ -198,7 +209,7 @@ function qHTML(x, label){
   // short answer: [question, answer]
   return `<div class="q ${cls}${show}" data-id="${id}" data-type="s">${src}
     <div class="qt"><span class="tag">Q</span>${fmt(q[0])}</div>${q[2]||''}
-    <div class="ans">${fmt(q[1])}</div>
+    <div class="ans">${fmt(q[1])}${q[3]&&imgHTML(q[3])?`<div class="orig">📄 الرسم الأصلي من السلايد:</div>${imgHTML(q[3])}`:''}</div>
     <div class="ctrl"><button class="btn small rv">👁️ الإجابة</button>
     <button class="btn small mk" data-v="k">✓ عرفتها</button><button class="btn small mk" data-v="w">✗ ما عرفتها</button></div></div>`;
 }
@@ -212,7 +223,7 @@ function render(){
   let html=`<div class="intro">
     <p>📘 كل محاضرة مقسومة لسلايدات، وكل سلايد مقسوم لأجزاء. تحت كل جزء: <b>ملخص النقاط المهمة</b> ثم <b>أسئلة</b> عليه.</p>
     <p>• أسئلة الاختيار و صح/خطأ: اضغط على إجابتك وتتصحح لك فوراً. • الأسئلة المقالية: فكّر بالإجابة، اضغط «الإجابة»، ثم قيّم نفسك ✓ أو ✗.</p>
-    <p>• «وضع الاختبار» يخفي الملخصات. «أخطائي فقط» يعرض الأسئلة اللي غلطت فيها عشان تعيدها. تقدّمك ينحفظ في المتصفح.</p></div>
+    <p>• «وضع الاختبار» يخفي الملخصات والصور. اضغط على أي صورة لتكبيرها. «أخطائي فقط» يعرض الأسئلة اللي غلطت فيها عشان تعيدها. تقدّمك ينحفظ في المتصفح.</p></div>
     <h2 class="lec-title">${esc(lec.title)}</h2><p class="lec-sub">${esc(lec.ar)}${lec.file?` — <span dir="ltr">${esc(lec.file)}</span>`:''}</p>`;
   if(lec.note) html=`<div class="intro"><p>${esc(lec.note)}</p></div>`+html.slice(html.indexOf('<h2'));
   let shownAny=false;
@@ -229,6 +240,7 @@ function render(){
       if(!qsHtml) return;
       partsHtml+=`<div class="part"><h4>${lec.label?'':`<span class="pn">Part ${pi+1}</span>`}${fmt(p.h)}${p.pg?` <span class="tag2">PDF p. ${p.pg}</span>`:''}</h4>
         ${p.k&&p.k.length?`<ul class="keys">${p.k.map(k=>`<li>${fmt(k)}</li>`).join('')}</ul>`:''}
+        ${(p.figs||[]).map(f=>`<figure class="sfig">${imgHTML(f.im)}<figcaption>🖼️ ${fmt(f.ar)}</figcaption></figure>`).join('')}
         <div class="qs">${qsHtml}</div></div>`;
     });
     if(!partsHtml) return;

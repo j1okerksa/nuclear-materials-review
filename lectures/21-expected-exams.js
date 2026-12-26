@@ -49,7 +49,7 @@ slides:[
 ]},
 {n:'1.8', title:'Practice Exam 1 — Use the graph', parts:[
  {h:'Volume swelling as a function of dose', qs:[
-  ['Name regions A, B, C and D and explain what happens to the voids in each one.','**A – nucleation period:** voids nucleate; almost no swelling.\n**B – transient swelling:** voids start to grow and swelling speeds up.\n**C – steady state:** swelling is almost linear with dose.\n**D – saturation:** voids are large, so new radiation defects contribute relatively less and swelling levels off.',G.stages]]}
+  ['Name regions A, B, C and D and explain what happens to the voids in each one.','**A – nucleation period:** voids nucleate; almost no swelling.\n**B – transient swelling:** voids start to grow and swelling speeds up.\n**C – steady state:** swelling is almost linear with dose.\n**D – saturation:** voids are large, so new radiation defects contribute relatively less and swelling levels off.',G.stages,'rad-c_4_1']]}
 ]},
 
 {n:'2.1', title:'Practice Exam 2 — Elemental yield (calculation)', parts:[
@@ -98,7 +98,7 @@ slides:[
 ]},
 {n:'2.8', title:'Practice Exam 2 — Use the graph', parts:[
  {h:'Recovery of radiation defects in copper on annealing', qs:[
-  ['Explain what happens in each of the five stages.','**I:** self-interstitial atoms start to migrate.\n**II:** long-range migration of interstitial clusters and interstitial–impurity complexes.\n**III:** vacancies migrate.\n**IV:** vacancy clusters and vacancy–solute complexes migrate.\n**V:** vacancy clusters from cascades dissociate thermally.\nOverall, the fraction of surviving defects falls as annealing temperature rises.',G.recovery]]}
+  ['Explain what happens in each of the five stages.','**I:** self-interstitial atoms start to migrate.\n**II:** long-range migration of interstitial clusters and interstitial–impurity complexes.\n**III:** vacancies migrate.\n**IV:** vacancy clusters and vacancy–solute complexes migrate.\n**V:** vacancy clusters from cascades dissociate thermally.\nOverall, the fraction of surviving defects falls as annealing temperature rises.',G.recovery,'rad-c_8_1']]}
 ]},
 
 {n:'3.1', title:'Practice Exam 3 (whole course) — Moderators (calculation)', parts:[
@@ -150,7 +150,7 @@ slides:[
 ]},
 {n:'3.8', title:'Practice Exam 3 — Use the graph', parts:[
  {h:'Stress–strain curves of irradiated ferritic-martensitic steel', qs:[
-  ['Use the graph to explain the effect of irradiation temperature on strength and ductility.','At 200–300 °C the irradiated steel reaches about 800 MPa, well above the unirradiated yield band: **irradiation hardening**, caused by defect clusters and loops that block dislocations. Uniform elongation is small.\nAbove about 400 °C the strength falls back to the unirradiated level, because the defects **anneal out** and hardening disappears.',G.harden]]}
+  ['Use the graph to explain the effect of irradiation temperature on strength and ductility.','At 200–300 °C the irradiated steel reaches about 800 MPa, well above the unirradiated yield band: **irradiation hardening**, caused by defect clusters and loops that block dislocations. Uniform elongation is small.\nAbove about 400 °C the strength falls back to the unirradiated level, because the defects **anneal out** and hardening disappears.',G.harden,'rad-c_6_2']]}
 ]}
 ]});
 })();
