@@ -38,20 +38,21 @@ slides:[
  {h:'Foreign atoms', k:[
   'Nuclear fragments and transmutation products = **foreign atoms**.',
   'Gas-producing reactions (α, p) — **helium** seriously degrades long-term mechanical integrity.',
-  'Thermal: `¹⁰B(n,α)⁷Li`, `⁵⁸Ni(n,γ)⁵⁹Ni(n,α)⁵⁶Fe`; Fast: threshold (n,α) reactions in Fe, Ni, Cr.'],
+  'Slide example — thermal neutrons: `⁵⁸Ni + n → ⁵⁹Ni + γ`; fast neutrons: `⁵⁹Ni + n → ⁵⁶Fe + ⁴He (4.67 MeV)`.'],
   qs:[
   ['Why is helium production particularly harmful?','Gaseous helium atoms can seriously degrade the long-term mechanical integrity of reactor components (bubbles, swelling, embrittlement).'],
-  ['Give a thermal-neutron reaction that produces helium.','¹⁰B(n,α)⁷Li (also ⁵⁸Ni(n,γ)⁵⁹Ni(n,α)⁵⁶Fe).']
+  ['Write the two nickel reactions that lead to helium.','Thermal: ⁵⁸Ni + n → ⁵⁹Ni + γ. Fast (per the slide): ⁵⁹Ni + n → ⁵⁶Fe + ⁴He (4.67 MeV).']
  ]},
  {h:'Void swelling', k:[
   'Voids/bubbles with vacuum (vacancy clusters) or gas (He).',
   '**Bubbles** grow slowly by gas accumulation; **voids** (vacuum) grow **rapidly** by vacancy accumulation without gas addition.',
   'Void swelling = 3-D change in the range **0.3 Tm < T < 0.5 Tm**.',
-  'Two phases: **nucleation** and **growth**.'],
+  'Two phases: **nucleation** and **growth**. Steady-state nucleation rate: `ρ̇ₕ = βₕ ρ₀ exp(−Wₕ/kT)` (ρ₀ = unoccupied nucleation sites, βₕ = rate at which vacancies hit the critical nucleus, Wₕ = free energy to form a nucleus).'],
   qs:[
   ['Distinguish between a void and a bubble in growth behavior.','Bubbles grow slowly by gas accumulation; voids are (partially) vacuum-filled and grow rapidly by vacancy accumulation without further gas.'],
   {m:'Void swelling occurs in the temperature range:',o:['< 0.1 Tm','0.3–0.5 Tm','0.6–0.9 Tm','> Tm'],c:1},
-  ['Which two phases must be considered for void formation?','Void nucleation and void growth.']
+  ['Which two phases must be considered for void formation?','Void nucleation and void growth.'],
+  ['Write the steady-state void nucleation rate and define its terms.','ρ̇ₕ = βₕρ₀·exp(−Wₕ/kT): βₕ = rate at which vacancies impinge on the critical nucleus, ρ₀ = density of unoccupied nucleation sites, Wₕ = free formation energy of a nucleus (depends on vacancy supersaturation, internal pressure, surface energy).']
  ]}
 ]},
 {n:4, title:'Swelling Stages & Radiation Creep', parts:[
@@ -105,19 +106,21 @@ slides:[
 {n:7, title:'Reactions of Point Defects', parts:[
  {h:'Fate of point defects', k:[
   'Point defects can **recombine**, **migrate by diffusion**, or **diffuse to sinks**.',
-  'Equilibrium concentration: `C = exp(S_f/k)·exp(−H_f/kT)` (S_f formation entropy, H_f formation enthalpy).',
+  'Equilibrium concentration (slide): `C = exp(s_f/kT)·exp(−E_f/kT)` (s_f formation entropy, E_f formation enthalpy). Standard textbooks write the entropy term as exp(s_f/k).',
   '**Entropy** = randomness/disorder; **Enthalpy** = internal energy gained by reaction or heating.'],
   qs:[
   ['What three things can irradiation point defects do?','Recombine, migrate by diffusion, or diffuse to sinks.'],
-  ['Write the thermal equilibrium concentration of vacancies.','Cᵥ = exp(Sᶠᵥ/k)·exp(−Hᶠᵥ/kT).'],
+  ['Write the thermal equilibrium concentration of vacancies.','Slide form: Cᵥ = exp(sᶠᵥ/kT)·exp(−Eᶠᵥ/kT), with sᶠᵥ the formation entropy and Eᶠᵥ the formation enthalpy. (Textbooks use exp(sᶠᵥ/k) for the entropy term.)'],
   ['Define entropy and enthalpy.','Entropy: degree of randomness/disorder in a system. Enthalpy: internal energy of the system gained by chemical reaction or heating.']
  ]},
  {h:'Rate equations', k:[
   'dCᵥ/dt and dCᵢ/dt balance: **production rate K₀**, **recombination K_iv**, **vacancy–sink K_vs**, **interstitial–sink K_is**, remainder forms agglomerates/loops.',
+  '`dCᵥ/dt = K₀ − K_iv CᵢCᵥ − K_vs CᵥCₛ + ∇·(Dᵥ∇Cᵥ)` and `dCᵢ/dt = K₀ − K_iv CᵢCᵥ − K_is CᵢCₛ + ∇·(Dᵢ∇Cᵢ)`',
   'Solving predicts microstructure evolution.'],
   qs:[
   ['What terms appear in the point defect rate equations?','Production rate (K₀), vacancy–interstitial recombination (K_iv), vacancy–sink (K_vs) and interstitial–sink (K_is) reaction rates; the remainder form agglomerates or loops.'],
-  ['What is the purpose of solving the rate equations?','To predict the development of radiation-induced microstructural changes.']
+  ['What is the purpose of solving the rate equations?','To predict the development of radiation-induced microstructural changes.'],
+  ['Write the rate equation for vacancies and name each term.','dCᵥ/dt = K₀ (production) − K_iv CᵢCᵥ (recombination) − K_vs CᵥCₛ (loss to sinks) + ∇·(Dᵥ∇Cᵥ) (diffusion).']
  ]}
 ]},
 {n:8, title:'Radiation-Enhanced Diffusion & Recovery Stages', parts:[

@@ -43,7 +43,8 @@ slides:[
   '1. **Fission gases & volatiles**: Br, Kr, Rb, I, Xe, Cs, Te.',
   '2. **Metallic precipitates**: Mo, Tc, Ru, Rh, Pd, Ag, Cd, In, Sn, Sb, Se, Te.',
   '3. **Oxide precipitates**: Rb, Sr, Zr, Nb, Mo, Se, Te, Cs, Ba.',
-  '4. **Dissolved as oxides in matrix**: Rb, Sr, Y, Zr, Nb, La, Ce, Pr, Nd, Pm, Sm, Eu.'],
+  '4. **Dissolved as oxides in matrix**: Rb, Sr, Y, Zr, Nb, La, Ce, Pr, Nd, Pm, Sm, Eu.',
+  'Elemental yields for ²³⁵U: Y + rare earths 0.534 (highest), Zr+Nb 0.298, Ru+Tc+Rh+Pd 0.263, Xe+Kr 0.251, Mo 0.240, Cs+Rb 0.226, Ba+Sr 0.149. For ²³⁹Pu the noble metals rise to 0.516.'],
   qs:[
   ['List the four classes of fission products.','(1) Fission gases and volatiles; (2) metallic precipitates; (3) oxide precipitates; (4) oxides dissolved in the fuel matrix.'],
   {m:'Xe, Kr, I and Cs belong to:',o:['Metallic precipitates','Fission gases & volatile elements','Oxide precipitates','Dissolved oxides'],c:1},
@@ -53,12 +54,14 @@ slides:[
 ]},
 {n:4, title:'Chemical State of Fission Products', parts:[
  {h:'Why chemical state matters', k:[
+  'Seven chemical groups: noble gas (Xe, Kr); halogens (I, Br); alkali metals (Cs, Rb); tellurium group (Te, Se, Sb); alkaline earths (Sr, Ba); noble metals (Ru, Mo, Pd, Rh, Tc); rare earths (La, Nd, Eu, Y, Ce, Pr, Pm, Sm, Zr, Nb).',
   'Absolute yield is not the only consideration — FPs vary chemically and physically.',
   'Chemical state affects fuel **thermal conductivity, swelling, melting point**.',
   'Periodic-table colour map: **orange = volatile**, **grey = metallic precipitates**, **blue = oxide precipitates**, **green = solid solution**.'],
   qs:[
   ['Why is the chemical state of fission products important?','It influences the physical properties of the fuel, e.g. thermal conductivity, swelling and melting point.'],
-  ['In the chemical-state chart, what do orange, grey, blue and green denote?','Orange: volatile; grey: metallic precipitates; blue: oxide precipitates; green: in solid solution.']
+  ['In the chemical-state chart, what do orange, grey, blue and green denote?','Orange: volatile; grey: metallic precipitates; blue: oxide precipitates; green: in solid solution.'],
+  ['Name the seven chemical groups of fission products with one example each.','Noble gases (Xe), halogens (I), alkali metals (Cs), tellurium group (Te), alkaline earths (Sr), noble metals (Ru), rare earths (La).']
  ]}
 ]},
 {n:5, title:'Effect on Fuel Performance; Independent & Cumulative Yield', parts:[

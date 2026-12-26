@@ -21,14 +21,14 @@ slides:[
 ]},
 {n:2, title:'Mechanical Properties & Polymorphs of Uranium', parts:[
  {h:'Three crystalline polymorphs', k:[
-  '`α —668 °C→ β —772 °C→ γ —1132 °C→ liquid`',
+  '`α —669 °C→ β —772 °C→ γ —1132 °C→ liquid`',
   '**α**: orthorhombic (RT: a = 2.852, b = 5.865, c = 4.945 Å).',
   '**β**: tetragonal (720 °C: a = 10.790, c = 5.656 Å).',
   '**γ**: cubic bcc (850 °C: a = 3.538 Å).',
   'Single-crystal **α-U is strongly anisotropic**.'],
   qs:[
   ['Name the three polymorphs of uranium with their crystal structures.','α — orthorhombic; β — tetragonal; γ — body-centred cubic.'],
-  ['Give the transformation temperatures of uranium.','α→β at ~668 °C, β→γ at ~772 °C, γ→liquid at ~1132 °C.'],
+  ['Give the transformation temperatures of uranium.','α→β at ~669 °C, β→γ at ~772 °C, γ→liquid at ~1132 °C.'],
   {m:'The crystal structure of α-uranium is:',o:['Cubic','Tetragonal','Orthorhombic','Hexagonal'],c:2},
   {m:'γ-uranium is:',o:['bcc','fcc','hcp','orthorhombic'],c:0},
   ['What does "α-U is strongly anisotropic" mean and why does it matter?','Its properties (e.g. thermal expansion, irradiation growth) depend on crystal direction, causing large dimensional changes.']
@@ -42,7 +42,7 @@ slides:[
  {h:'Temperature & irradiation dimensional changes', k:[
   'Lattice parameters of α-U and α-U-15at%Pu vary strongly (anisotropically) with temperature.',
   'Volume increases can be **extreme**.',
-  'Uranium and its alloys suffer large **irradiation swelling**.'],
+  'High-purity uranium suffers extreme **irradiation swelling** (> 70% below 2000 MWd/t); Al additions reduce it, and **adjusted uranium** swells least.'],
   qs:[
   ['What is the major drawback of metallic uranium fuel under irradiation?','Extreme volume increase (irradiation swelling) and anisotropic dimensional changes.']
  ]}

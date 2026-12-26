@@ -33,7 +33,7 @@ slides:[
  ]}
 ]},
 {n:3, title:'Irradiation-Induced Voids and Bubbles', parts:[
- {h:'Voids & bubbles', k:[
+ {h:'Voids & bubbles', pg:'2–3', k:[
   'Voids → **volumetric swelling**; can cause **tens of percent** volume increase.',
   'A void = **empty cavity**; bubble mechanics are more complicated.',
   'Insoluble gases (He) formed by **transmutation** → bubbles alter properties.',
@@ -46,7 +46,7 @@ slides:[
  ]}
 ]},
 {n:4, title:'Temperature Dependence of Void Swelling', parts:[
- {h:'Swelling peak at intermediate temperature', k:[
+ {h:'Swelling peak at intermediate temperature', pg:'3–4', k:[
   'Swelling shows a **peak at intermediate temperature** (e.g. Ni at 5×10¹⁹ n/cm²).',
   '**Low T**: vacancies practically **immobile** → low swelling.',
   '**High T**: **loss of supersaturation** — vacancy emission from voids balances the irradiation-driven influx → swelling suppressed.'],
@@ -90,7 +90,7 @@ slides:[
  ]}
 ]},
 {n:7, title:'Helium Production & Ion Irradiation of Nonmetals', parts:[
- {h:'Helium production', k:[
+ {h:'Helium production', pg:'6', k:[
   'He production is governed by **boron and nickel** contents: `¹⁰B(n,α)⁷Li` and `⁵⁸Ni(n,γ)⁵⁹Ni(n,α)⁵⁶Fe`.',
   'Ni in stainless steel: **smaller but sustained** He source at high dose.',
   '**Thermal reactors** produce more He at **low dose** → low-dose He swelling is a bigger problem in thermal than fast reactors.'],
@@ -108,7 +108,7 @@ slides:[
  ]}
 ]},
 {n:8, title:'Radiation Effects on Semiconductor Devices', parts:[
- {h:'Electron-hole pairs & device changes', k:[
+ {h:'Electron-hole pairs & device changes', pg:'7', k:[
   'Radiation creates **electron–hole pairs** (electron in conduction band, hole in valence band).',
   'Charge **build-up** changes operating conditions and life.',
   'Changes in **resistance, voltage, current, capacity, conductivity**.',
@@ -118,7 +118,7 @@ slides:[
   ['Which circuit parameters change due to irradiation?','Resistance, voltage, current, capacitance, conductivity.'],
   ['What devices are used in nuclear sites to resist radiation?','Radiation-hard electronic devices, typically MOSFETs.']
  ]},
- {h:'Examples', k:[
+ {h:'Examples', pg:'7–8', k:[
   'Ex.1: Co-60 γ, **1 Mrad (10 kGy)** at **10 Gy/h** on **30 V power MOSFETs** → threshold voltage shift limited to **−6 V** worst case.',
   'Ex.2: 2 MeV electrons & 70 MeV protons on **p⁺n diodes** (Ge/Si) → above **5×10¹⁵ e/cm²** both reverse & forward currents change.'],
   qs:[

@@ -52,9 +52,10 @@ slides:[
  ]}
 ]},
 {n:4, title:'Fission Yields of Xe and Kr', parts:[
- {h:'Yield table', k:['Table of Xe and Kr isotope yields for U-235 and Pu-239; short-lived isotope yields are **cumulative** up to that isotope (marked †).'],
+ {h:'Yield table', k:['Table of Xe and Kr isotope yields for U-235 and Pu-239; short-lived isotope yields are **cumulative** up to that isotope (marked †).','Total stable yields: ²³⁵U — Kr 2.8%, Xe 20.4%; ²³⁹Pu — Kr 1.7%, Xe 23.2%. **Total stable fission gas ≈ 25% (0.25 atoms per fission)**, mostly xenon.'],
   qs:[
-  ['For short-lived isotopes in the Xe/Kr yield table, what kind of yield is given?','Cumulative yields up to the particular isotope.']
+  ['For short-lived isotopes in the Xe/Kr yield table, what kind of yield is given?','Cumulative yields up to the particular isotope.'],
+  ['What is the total yield of stable fission gas, and which gas dominates?','About 25% (0.25 gas atoms per fission); xenon dominates (about 20% for ²³⁵U against 2.8% for Kr).']
  ]}
 ]},
 {n:5, title:'Common Formulas (i) EOS & (ii) Force Balance', parts:[

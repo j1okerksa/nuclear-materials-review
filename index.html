@@ -59,12 +59,22 @@ body.quizmode .keys{display:none}
 .q .ans{display:none;margin-top:7px;padding:7px 10px;border-left:3px solid var(--ok);background:var(--bg);border-radius:4px}
 .q.show .ans{display:block}
 .q .ctrl{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.tag2{font-size:11.5px;color:var(--muted);font-weight:500}
 .opts{display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .opt{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:5px 10px;font:inherit;font-size:14.5px;cursor:pointer}
 .opt:hover{border-color:var(--accent)}
 .opt.right{border-color:var(--ok);background:var(--ok-soft)}
 .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 .opt:disabled{cursor:default}
+nav.side .grp{font-weight:700;font-size:14px;margin:12px 4px 6px}
+.q .ans{white-space:pre-line}
+svg.fig{display:block;width:100%;max-width:460px;margin:8px 0;font:11px sans-serif}
+svg.fig text{fill:var(--ink)}
+svg.fig .tick{fill:var(--muted);font-size:10px}
+svg.fig .ax{font-size:11.5px}
+svg.fig .axis{fill:none;stroke:var(--ink);stroke-width:1.4}
+svg.fig .dash{stroke:var(--muted);stroke-dasharray:4 4}
+svg.fig .band{fill:var(--muted);opacity:.22}
 table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0}
 table.t td,table.t th{border:1px solid var(--line);padding:3px 7px}
 .hidden{display:none!important}
@@ -103,6 +113,10 @@ html,body{overflow-x:hidden}
 </div>
 
 <script>window.LECTURES=[];</script>
+<script src="lectures/00-fig.js"></script>
+<script src="lectures/21-expected-exams.js"></script>
+<script src="lectures/22-expected-calc.js"></script>
+<script src="lectures/23-expected-graphs.js"></script>
 <script src="lectures/01-intro-A.js"></script>
 <script src="lectures/02-intro-B.js"></script>
 <script src="lectures/03-materials-A.js"></script>
@@ -119,6 +133,9 @@ html,body{overflow-x:hidden}
 <script>
 (function(){
 const L = window.LECTURES;
+// Spread the correct MCQ answers evenly over A-D (fixed order, so it never changes between visits)
+L.forEach(l=>{ let n=l.id.length; l.slides.forEach(s=>s.parts.forEach(p=>p.qs.forEach(q=>{ if(!q.m) return;
+  const t=[2,0,3,1,0,2,1,3][n++%8]%q.o.length; [q.o[q.c],q.o[t]]=[q.o[t],q.o[q.c]]; q.c=t; }))); });
 const KEY='nucrev-v1';
 let state = {};
 try{ state = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
@@ -149,9 +166,11 @@ function lecStats(lec){
 function renderSide(){
   const side=document.getElementById('side');
   let tot=0,tk=0;
+  let grp='';
   side.innerHTML = L.map(lec=>{
+    const g=lec.group||'📘 المحاضرات', head=g!==grp?`<div class="grp">${g}</div>`:''; grp=g;
     const st=lecStats(lec); tot+=st.n; tk+=st.k;
-    return `<a class="lec ${lec.id===current?'active':''}" data-id="${lec.id}">
+    return head+`<a class="lec ${lec.id===current?'active':''}" data-id="${lec.id}">
       <span class="en">${esc(lec.title)}</span><span class="ar">${esc(lec.ar)}</span>
       <div class="bar"><i style="width:${st.n?100*st.k/st.n:0}%"></i></div>
       <span class="stat">✓ ${st.k} / ${st.n} ${st.w?` · ✗ ${st.w}`:''}</span></a>`;
@@ -178,7 +197,7 @@ function qHTML(x, label){
   }
   // short answer: [question, answer]
   return `<div class="q ${cls}${show}" data-id="${id}" data-type="s">${src}
-    <div class="qt"><span class="tag">Q</span>${fmt(q[0])}</div>
+    <div class="qt"><span class="tag">Q</span>${fmt(q[0])}</div>${q[2]||''}
     <div class="ans">${fmt(q[1])}</div>
     <div class="ctrl"><button class="btn small rv">👁️ الإجابة</button>
     <button class="btn small mk" data-v="k">✓ عرفتها</button><button class="btn small mk" data-v="w">✗ ما عرفتها</button></div></div>`;
@@ -194,7 +213,8 @@ function render(){
     <p>📘 كل محاضرة مقسومة لسلايدات، وكل سلايد مقسوم لأجزاء. تحت كل جزء: <b>ملخص النقاط المهمة</b> ثم <b>أسئلة</b> عليه.</p>
     <p>• أسئلة الاختيار و صح/خطأ: اضغط على إجابتك وتتصحح لك فوراً. • الأسئلة المقالية: فكّر بالإجابة، اضغط «الإجابة»، ثم قيّم نفسك ✓ أو ✗.</p>
     <p>• «وضع الاختبار» يخفي الملخصات. «أخطائي فقط» يعرض الأسئلة اللي غلطت فيها عشان تعيدها. تقدّمك ينحفظ في المتصفح.</p></div>
-    <h2 class="lec-title">${esc(lec.title)}</h2><p class="lec-sub">${esc(lec.ar)} — <span dir="ltr">${esc(lec.file)}</span></p>`;
+    <h2 class="lec-title">${esc(lec.title)}</h2><p class="lec-sub">${esc(lec.ar)}${lec.file?` — <span dir="ltr">${esc(lec.file)}</span>`:''}</p>`;
+  if(lec.note) html=`<div class="intro"><p>${esc(lec.note)}</p></div>`+html.slice(html.indexOf('<h2'));
   let shownAny=false;
   lec.slides.forEach((s,si)=>{
     let partsHtml='';
@@ -207,13 +227,13 @@ function render(){
         qsHtml+=qHTML({id,q});
       });
       if(!qsHtml) return;
-      partsHtml+=`<div class="part"><h4><span class="pn">Part ${pi+1}</span>${fmt(p.h)}</h4>
+      partsHtml+=`<div class="part"><h4>${lec.label?'':`<span class="pn">Part ${pi+1}</span>`}${fmt(p.h)}${p.pg?` <span class="tag2">PDF p. ${p.pg}</span>`:''}</h4>
         ${p.k&&p.k.length?`<ul class="keys">${p.k.map(k=>`<li>${fmt(k)}</li>`).join('')}</ul>`:''}
         <div class="qs">${qsHtml}</div></div>`;
     });
     if(!partsHtml) return;
     shownAny=true;
-    html+=`<section class="slide"><h3><span class="num">Slide ${s.n||si+1}</span>${fmt(s.title)}</h3>${partsHtml}</section>`;
+    html+=`<section class="slide"><h3><span class="num">${lec.label||'Slide'} ${s.n||si+1}</span>${fmt(s.title)}</h3>${partsHtml}</section>`;
   });
   if(!shownAny) html+=`<div class="empty">${wrongOnly?'ما فيه أسئلة غلطت فيها في هذي المحاضرة 👏':'ما فيه نتائج'}</div>`;
   main.innerHTML=html;
@@ -224,7 +244,7 @@ function renderQuiz(main){
   const done=quiz.filter(x=>state[x.id]).length;
   let html=`<div class="intro"><p>🎲 <b>اختبار عشوائي</b> — ${quiz.length} سؤال من ${quiz.scope}. جاوب ثم قيّم نفسك.</p>
     <p><button class="btn small" id="newQuiz">سؤالات جديدة</button> <button class="btn small" id="exitQuiz">رجوع للمحاضرات</button></p></div><div class="qs">`;
-  quiz.forEach((x,i)=>{ html+=qHTML(x, `${i+1}. ${x.lec.title} › Slide ${x.s.n||''} › ${x.p.h.replace(/^html:/,'')}`); });
+  quiz.forEach((x,i)=>{ html+=qHTML(x, `${i+1}. ${x.lec.title} › ${x.lec.label||'Slide'} ${x.s.n||''} › ${x.p.h.replace(/^html:/,'')}`); });
   html+='</div>';
   main.innerHTML=html; bind(main);
   document.getElementById('newQuiz').onclick=()=>startQuiz(quiz.scopeId);

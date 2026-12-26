@@ -50,11 +50,13 @@ slides:[
  ]},
  {h:'Worked example (MoO₂ at 1500 K)', k:[
   'ΔG = −350 kJ/mol → `P_O₂ = exp(−350000 / (8.314×1500)) ≈ 6.5×10⁻¹³ atm`.',
+  'Least stable — **PdO**: ΔG = +50 kJ/mol → P_O₂ ≈ **55 atm**. Most stable — **La₂O₃**: ΔG = −960 kJ/mol → extremely small P_O₂ (the slide gives ≈1×10⁻³⁵ atm; the calculator gives 3.7×10⁻³⁴).',
   'MoO₂ needs **more** P_O₂ than **La₂O₃** but **less** than **PdO₂**.'],
   qs:[
   ['Calculate P_O₂ for MoO₂ at 1500 K if ΔG = −350 kJ/mol.','P_O₂ = exp(−350000/(8.314×1500)) = exp(−28.07) ≈ 6.5×10⁻¹³ atm.'],
   ['Rank La₂O₃, MoO₂ and PdO₂ by the oxygen partial pressure needed to form them.','La₂O₃ < MoO₂ < PdO₂ (La forms oxide most easily; Pd least).'],
-  ['Practice: Find P_O₂ at 1000 K if ΔG = −400 kJ/mol.','P_O₂ = exp(−400000/(8.314×1000)) = exp(−48.1) ≈ 1.3×10⁻²¹ atm.']
+  ['Practice: Find P_O₂ at 1000 K if ΔG = −400 kJ/mol.','P_O₂ = exp(−400000/(8.314×1000)) = exp(−48.1) ≈ 1.3×10⁻²¹ atm.'],
+  ['Calculate P_O₂ for PdO at 1500 K if ΔG = +50 kJ/mol. What does it mean?','P_O₂ = exp(50000/(8.314×1500)) ≈ 55 atm. PdO is the least stable oxide, so Pd stays metallic in the fuel.']
  ]}
 ]},
 {n:4, title:'Dissolution of FP Oxides & Charge Neutrality', parts:[

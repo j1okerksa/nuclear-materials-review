@@ -113,7 +113,7 @@ slides:[
 ]},
 {n:5, title:'Graphite (2) — Property Changes under Irradiation', parts:[
  {h:'Effects below 300 °C', k:[
-  'Coefficient of thermal expansion changes.',
+  'Coefficient of thermal expansion changes: parallel to **c** 26 → 14 ×10⁻⁶ K⁻¹; parallel to **a** −1.25 → +1 ×10⁻⁶ K⁻¹.',
   '**Thermal resistance doubles**.',
   '**Strength, Young\'s modulus and creep rate all increase**; reactivity increases.'],
   qs:[
